@@ -17,7 +17,7 @@ Rentora lets equipment owners earn from unused items (cameras, drones, tools, bi
 ### Core Highlights
 - **Marketplace Architecture**: Complete owner and renter workflows with Elasticsearch + MongoDB geolocation discovery, booking lifecycle management, Socket.IO real-time chat, and Razorpay Escrow payments.
 - **Asynchronous Processing**: BullMQ + Redis background workers handle booking status updates, OTP/email delivery, search index sync, and scheduled media cleanup without blocking API requests.
-- **Authentication & Authorization**: Email/password signup with OTP verification, JWT access & refresh tokens in HTTP-only cookies, Redis-backed token blacklisting on logout, Role-Based Access Control (RBAC), double-submit CSRF protection, and rate limiting.
+- **Authentication & Authorization**: Email/password signup with OTP verification, Google OAuth 2.0 (Passport), JWT access & refresh tokens in HTTP-only cookies, Redis-backed token blacklisting on logout, Role-Based Access Control (RBAC), double-submit CSRF protection, and rate limiting.
 - **Security Hardening**: Prevented cross-booking payment replay attacks and fixed IDOR vulnerabilities in booking cancellation, paired with server-side pricing and a photo-gated 15-second dynamic PIN handover system.
 - **AI Condition Inspection**: Automated pickup-vs-return condition comparison using Google Gemini Vision to assist with escrow deposit settlement.
 
@@ -167,7 +167,7 @@ stateDiagram-v2
 - **Media Cleanup Worker**: Automatically deletes temporary condition photos after 3 days.
 
 ### Authentication & Security Hardening
-- **Auth & Sessions**: Email OTP verification (`/send-otp`, `/verify-otp`), Access + Refresh JWT tokens in HTTP-only cookies, Redis token blacklisting on logout, and password reset flow.
+- **Auth & Sessions**: Email OTP verification (`/send-otp`, `/verify-otp`), Google OAuth 2.0 (`/auth/google`), Access + Refresh JWT tokens in HTTP-only cookies, Redis token blacklisting on logout, and password reset flow.
 - **RBAC & CSRF**: Role guards (`renter`, `owner`, `admin`), double-submit CSRF verification, Helmet headers, Zod input validation, and route-level rate limiting (`AUTH_LIMITER`, `OTP_LIMITER`).
 - **Payment Replay Fix**: Bound Razorpay `orderId` strictly to the matching `bookingId` and `payment` record so a single payment cannot be replayed across bookings.
 - **IDOR Fix**: Enforced strict ownership checks (`renter_id` / `owner_id`) on booking cancellation, photo uploads, and PIN endpoints.
@@ -181,7 +181,7 @@ stateDiagram-v2
 | **Backend** | Node.js, Express.js, Mongoose, Zod, Winston, Sentry |
 | **Database & Cache** | MongoDB (`2dsphere`), Redis (`ioredis`), Elasticsearch |
 | **Queues & Realtime** | BullMQ, Socket.IO |
-| **Payments & Auth** | Razorpay API, JWT, Bcrypt, Email OTP (Resend / Nodemailer) |
+| **Payments & Auth** | Razorpay API, JWT, Google OAuth 2.0 (Passport), Bcrypt, Email OTP (Resend / Nodemailer) |
 | **Frontend** | React, Vite, Tailwind CSS, React Router, Lucide Icons |
 | **AI & Media** | Google Gemini Vision, Cloudinary |
 

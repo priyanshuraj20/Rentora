@@ -5,6 +5,7 @@ import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
 import * as Sentry from "@sentry/node";
+import passport from "./config/passport";
 
 import swaggerUi from "swagger-ui-express";
 import { swaggerSpec } from "./config/swagger";
@@ -50,6 +51,7 @@ app.use(morgan(env.NODE_ENV === "development" ? "dev" : "combined"));
 app.use(express.json({ limit: "10kb" })); // caps body size — basic DoS guard
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+app.use(passport.initialize());
 
 // -------------------- RATE LIMITING --------------------
 // Generic limiter for all routes. Stricter limiters (e.g. AUTH_LIMITER)

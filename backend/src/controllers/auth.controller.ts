@@ -202,6 +202,20 @@ export const refreshToken = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+export const googleAuthCallback = catchAsync(async (req: Request, res: Response) => {
+  const user = req.user as any;
+  if (!user) {
+    return res.redirect(`${env.CLIENT_URL}/?authError=google_failed`);
+  }
+
+  setAuthCookies(res, {
+    userId: user._id.toString(),
+    userRole: user.roles || "renter",
+  });
+
+  return res.redirect(`${env.CLIENT_URL}/role-redirect`);
+});
+
 export const forgotPassword = catchAsync(async (req: Request, res: Response) => {
   const { email } = req.body;
   if (!email) {

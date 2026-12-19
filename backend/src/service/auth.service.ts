@@ -63,7 +63,7 @@ export const registerService = async (userData: {
 
   logger.info("User registered successfully", { email: userData.email, role: resolvedRole });
 };
-
+//sendOtpService
 export const sendOTPService = async (email: string) => {
   logger.info("OTP generation requested", { email });
 
@@ -83,6 +83,8 @@ export const sendOTPService = async (email: string) => {
   logger.info("OTP sent successfully", { email });
 };
 
+
+//verifyOtpService
 export const verifyOTPService = async (otpData: {
   email: string;
   otp: string;

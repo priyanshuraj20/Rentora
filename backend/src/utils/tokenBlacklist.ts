@@ -16,6 +16,10 @@ function hashToken(token: string): string {
  */
 export async function blacklistToken(token: string): Promise<void> {
   if (!token) return;
+  if (redisConnection.status !== "ready") {
+    logger.warn("Redis not ready — skipping token blacklist write");
+    return;
+  }
 
   try {
     const hash = hashToken(token);
@@ -42,6 +46,9 @@ export async function blacklistToken(token: string): Promise<void> {
  */
 export async function isTokenBlacklisted(token: string): Promise<boolean> {
   if (!token) return false;
+  if (redisConnection.status !== "ready") {
+    return false;
+  }
 
   try {
     const hash = hashToken(token);

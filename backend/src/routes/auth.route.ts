@@ -10,7 +10,10 @@ import {
   forgotPassword,
   resetPassword,
   demoLogin,
+  googleAuthCallback,
 } from "../controllers/auth.controller";
+import passport from "../config/passport";
+import { env } from "../config/env";
 import { VerifyUser } from "../middlewares/verifyUser";
 import { OTP_LIMITER, AUTH_LIMITER } from "../middlewares/rateLimiter";
 
@@ -147,5 +150,29 @@ router.post("/refresh", refreshToken);
 router.post("/forgot-password", OTP_LIMITER, forgotPassword);
 router.post("/reset-password", resetPassword);
 router.post("/demo-login", demoLogin);
+
+router.get("/google", (req, res, next) => {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_CALLBACK_URL) {
+    return res.status(503).json({
+      success: false,
+      message: "Google OAuth is not configured on this server",
+    });
+  }
+  const roleState = req.query.role === "owner" ? "owner" : "renter";
+  return passport.authenticate("google", {
+    scope: ["profile", "email"],
+    session: false,
+    state: roleState,
+  })(req, res, next);
+});
+
+router.get(
+  "/google/callback",
+  passport.authenticate("google", {
+    session: false,
+    failureRedirect: `${env.CLIENT_URL}/?authError=google_failed`,
+  }),
+  googleAuthCallback,
+);
 
 export default router;
