@@ -6,7 +6,6 @@ import toast from "react-hot-toast";
 
 import NotificationBell from "../common/NotificationBell";
 import ProfileModal from "../../modals/ProfileModal";
-import VoiceWelcomeWidget from "../common/VoiceWelcomeWidget";
 
 const OwnerNavbar = () => {
     const navigate = useNavigate();
@@ -91,7 +90,6 @@ const OwnerNavbar = () => {
 
                 {/* Right: User Section */}
                 <div className="flex items-center gap-3 relative" ref={dropdownRef}>
-                    <VoiceWelcomeWidget defaultPersona="owner" hidePersonaSwitch={true} />
                     <NotificationBell />
 
                     {/* Profile Button */}

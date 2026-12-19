@@ -83,8 +83,6 @@ export const verifyCsrf = (
     "/api/v1/auth/logout",
     "/api/v1/auth/demo-login",
     "/api/v1/notifications/read",
-    "/api/v1/voice",
-    "/voice",
     "/auth/login",
     "/auth/register",
     "/auth/send-otp",

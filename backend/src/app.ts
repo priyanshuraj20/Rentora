@@ -26,7 +26,6 @@ import notificationRouter from "./routes/notification.route";
 import reviewRouter from "./routes/review.route";
 import messageRouter from "./routes/message.route";
 import adminRouter from "./routes/admin.route";
-import voiceRouter from "./routes/voice.route";
 import csrfRouter, { verifyCsrf } from "./routes/csrf.route";
 
 const app = express();
@@ -89,7 +88,6 @@ app.use("/api/v1/notifications", notificationRouter);
 app.use("/api/v1/reviews", reviewRouter);
 app.use("/api/v1/messages", messageRouter);
 app.use("/api/v1/admin", adminRouter);
-app.use("/api/v1/voice", voiceRouter);
 
 // Root fallback aliases for seamless frontend client compatibility
 app.use("/auth", authRouter);
@@ -102,7 +100,6 @@ app.use("/notifications", notificationRouter);
 app.use("/reviews", reviewRouter);
 app.use("/messages", messageRouter);
 app.use("/admin", adminRouter);
-app.use("/voice", voiceRouter);
 
 // -------------------- SENTRY ERROR HANDLER --------------------
 // Must come after all routes, before our own error handlers.

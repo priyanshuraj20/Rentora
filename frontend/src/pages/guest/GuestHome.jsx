@@ -17,7 +17,6 @@ import Categories from "../../components/guest_ui/guest_dashboard/Categories";
 import Trust from "../../components/guest_ui/guest_dashboard/Trust";
 import OwnerIncomeSection from "../../components/guest_ui/guest_dashboard/OwnerIncomeSection";
 import CTA from "../../components/guest_ui/guest_dashboard/CTA";
-import VoiceBookingAgentModal from "../../components/common/VoiceBookingAgentModal";
 import AuthController from "../../components/auth/AuthController";
 import useAuth from "../../hooks/authHook";
 import homeRedirect from "../../hooks/homeRedirect";
@@ -30,34 +29,20 @@ const GuestHome = () => {
   const [homeMode, setHomeMode] = useState(() => {
     return localStorage.getItem("rentora_home_mode") || "owner";
   });
-  const [voiceAgentOpen, setVoiceAgentOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
 
-  // Synchronize home mode with navbar voice tour or hero tab switches
+  // Synchronize home mode with hero tab switches
   useEffect(() => {
     const handleModeChange = (e) => {
       if (e.detail?.mode && (e.detail.mode === "owner" || e.detail.mode === "renter")) {
         setHomeMode(e.detail.mode);
       }
     };
-    const handleOpenVoice = () => {
-      if (!user) {
-        toast("Please sign in as a Renter to use Voice Booking", { icon: "🎙" });
-        setAuthMode("login");
-        setAuthOpen(true);
-      } else if (user.role === "owner" || user.roles === "owner") {
-        toast.error("Voice Booking is built for Renters. Please switch to a Renter account.");
-      } else {
-        setVoiceAgentOpen(true);
-      }
-    };
 
     window.addEventListener("rentora:mode-change", handleModeChange);
-    window.addEventListener("rentora:open-voice-agent", handleOpenVoice);
     return () => {
       window.removeEventListener("rentora:mode-change", handleModeChange);
-      window.removeEventListener("rentora:open-voice-agent", handleOpenVoice);
     };
   }, []);
 
@@ -329,16 +314,6 @@ const GuestHome = () => {
           <CTA homeMode={homeMode} />
         </div>
       </main>
-
-      {/* Mount Live Voice Booking Agent & Auth Modals */}
-      <VoiceBookingAgentModal
-        open={voiceAgentOpen}
-        onClose={() => setVoiceAgentOpen(false)}
-        onOpenAuth={(mode) => {
-          setAuthMode(mode);
-          setAuthOpen(true);
-        }}
-      />
 
       <AuthController
         open={authOpen}

@@ -4,7 +4,6 @@ import ExploreLocationBar from "../../components/renter_ui/explore/ExploreLocati
 import ExploreGrid from "../../components/renter_ui/explore/ExploreGrid";
 import ExploreEmptyState from "../../components/renter_ui/explore/ExploreEmptyState";
 import ExplorePagination from "../../components/renter_ui/explore/ExplorePagination";
-import RenterVoiceGuide from "../../components/renter_ui/RenterVoiceGuide";
 import useAuth from "../../hooks/authHook";
 import toast from "react-hot-toast";
 

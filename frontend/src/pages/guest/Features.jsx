@@ -34,13 +34,11 @@ import {
 } from "lucide-react";
 import useAuth from "../../hooks/authHook";
 import toast from "react-hot-toast";
-import VoiceBookingAgentModal from "../../components/common/VoiceBookingAgentModal";
 import AuthController from "../../components/auth/AuthController";
 
 export default function Features() {
   const [activeTab, setActiveTab] = useState("all"); // "all" | "renter" | "owner" | "platform"
   const [searchQuery, setSearchQuery] = useState("");
-  const [voiceAgentOpen, setVoiceAgentOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
   const [simulatedPinVerified, setSimulatedPinVerified] = useState(false);
@@ -436,17 +434,9 @@ export default function Features() {
 
           {/* Quick Action Buttons */}
           <div className="flex items-center justify-center gap-3 flex-wrap pt-2">
-            <button
-              onClick={() => setVoiceAgentOpen(true)}
-              className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-text-primary text-xs font-bold transition-all shadow-md active:scale-95 flex items-center gap-2 cursor-pointer"
-            >
-              <Mic size={14} className="animate-pulse" />
-              <span>Try Autonomous Voice Agent</span>
-            </button>
-
             <Link
               to="/explore"
-              className="px-5 py-2.5 rounded-xl bg-surface hover:bg-white/5 border border-divider text-text-primary text-xs font-semibold transition-all shadow-sm flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-text-primary text-xs font-bold transition-all shadow-md flex items-center gap-2"
             >
               <Search size={14} />
               <span>Browse Nearby Equipment</span>
@@ -455,59 +445,9 @@ export default function Features() {
         </div>
 
         {/* ========================================================= */}
-        {/* INTERACTIVE SPOTLIGHT: 3 CORE VISUAL CAPABILITIES         */}
+        {/* INTERACTIVE SPOTLIGHT: CORE VISUAL CAPABILITIES           */}
         {/* ========================================================= */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          {/* Spotlight Card 1: Autonomous Indic Voice Agent */}
-          <div className="relative rounded-3xl bg-surface/90 border border-primary/30 p-6 sm:p-7 shadow-xl space-y-4 overflow-hidden group hover:border-primary/50 transition-all">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
-            <div className="flex items-center justify-between">
-              <div className="h-12 w-12 rounded-2xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center shadow-sm">
-                <Mic size={24} className="animate-pulse" />
-              </div>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider bg-primary/20 text-primary px-2.5 py-1 rounded-full border border-primary/30">
-                Sarvam AI Voice
-              </span>
-            </div>
-
-            <div className="space-y-1.5">
-              <h3 className="text-lg font-bold text-text-primary">
-                Speak Naturally to Rent Anything
-              </h3>
-              <p className="text-xs text-text-secondary leading-relaxed">
-                Powered by Sarvam AI Saaras STT & Bulbul TTS in 11 Indian languages. No typing required.
-              </p>
-            </div>
-
-            {/* Simulated Voice Waveform */}
-            <div className="p-3 rounded-2xl bg-app border border-divider space-y-2">
-              <div className="flex items-center justify-between text-[11px] text-text-muted">
-                <span>Try Saying:</span>
-                <span className="text-primary font-bold">11 Indic Languages</span>
-              </div>
-              <div className="text-xs text-text-primary italic font-medium bg-surface/80 p-2.5 rounded-xl border border-divider/60">
-                "Bhai Sony camera chahiye weekend ke liye Indiranagar mein"
-              </div>
-              <div className="flex items-center gap-1 justify-center pt-1 h-5">
-                {[12, 24, 16, 28, 14, 22, 32, 18, 26, 12, 20].map((h, i) => (
-                  <span
-                    key={i}
-                    className="w-1 bg-primary/70 rounded-full animate-pulse"
-                    style={{ height: `${h}px`, animationDelay: `${i * 100}ms` }}
-                  />
-                ))}
-              </div>
-            </div>
-
-            <button
-              onClick={() => setVoiceAgentOpen(true)}
-              className="w-full py-2.5 rounded-xl bg-primary/15 hover:bg-primary text-primary hover:text-text-primary text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 border border-primary/30 shadow-sm"
-            >
-              <span>Launch Voice Booking Agent</span>
-              <ArrowRight size={13} />
-            </button>
-          </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           {/* Spotlight Card 2: 6-Digit Handover PIN & Acoustic Voice */}
           <div className="relative rounded-3xl bg-surface/90 border border-purple-500/30 p-6 sm:p-7 shadow-xl space-y-4 overflow-hidden group hover:border-purple-500/50 transition-all">
@@ -838,16 +778,6 @@ export default function Features() {
         </div>
 
       </div>
-
-      {/* Mount Real Voice Booking Agent Modal & Auth Modal */}
-      <VoiceBookingAgentModal
-        open={voiceAgentOpen}
-        onClose={() => setVoiceAgentOpen(false)}
-        onOpenAuth={(mode) => {
-          setAuthMode(mode);
-          setAuthOpen(true);
-        }}
-      />
 
       <AuthController
         open={authOpen}

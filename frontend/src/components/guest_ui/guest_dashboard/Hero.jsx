@@ -7,11 +7,9 @@ import {
   Star,
   IndianRupee,
   MapPin,
-  Mic,
   CheckCircle2,
 } from "lucide-react";
 import AuthController from "../../auth/AuthController";
-import VoiceBookingAgentModal from "../../common/VoiceBookingAgentModal";
 import useAuth from "../../../hooks/authHook";
 
 import cameraImg from "../../../assets/hero/camera.jpg";
@@ -100,7 +98,6 @@ const Hero = ({ activeTab: externalTab = null, onTabChange = null }) => {
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("register");
   const [authRole, setAuthRole] = useState("owner");
-  const [voiceAgentOpen, setVoiceAgentOpen] = useState(false);
 
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -287,15 +284,6 @@ const Hero = ({ activeTab: externalTab = null, onTabChange = null }) => {
                       <span>Browse All Equipment</span>
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </Link>
-
-                    <button
-                      type="button"
-                      onClick={() => setVoiceAgentOpen(true)}
-                      className="bg-surface px-6 py-3.5 rounded-xl font-semibold text-sm border border-emerald-500/30 hover:border-emerald-500 text-emerald-400 hover:bg-emerald-500/5 transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 shadow-sm font-display"
-                    >
-                      <Mic className="size-4" />
-                      <span>Try Voice Booking (11 Langs)</span>
-                    </button>
                   </div>
 
                   {/* Renter Clean Value Points */}
@@ -474,15 +462,6 @@ const Hero = ({ activeTab: externalTab = null, onTabChange = null }) => {
                       <span>Rent This Gear</span>
                       <ArrowRight size={15} />
                     </Link>
-
-                    <button
-                      type="button"
-                      onClick={() => setVoiceAgentOpen(true)}
-                      className="px-4 py-3 rounded-xl bg-app hover:bg-white/5 border border-divider text-xs font-semibold text-text-primary transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer"
-                    >
-                      <Mic size={14} className="text-emerald-400" />
-                      <span>Voice Book</span>
-                    </button>
                   </div>
                 )}
 
@@ -532,16 +511,6 @@ const Hero = ({ activeTab: externalTab = null, onTabChange = null }) => {
         defaultMode={authMode}
         initialRole={authRole}
         onClose={() => setAuthOpen(false)}
-      />
-
-      <VoiceBookingAgentModal
-        open={voiceAgentOpen}
-        onClose={() => setVoiceAgentOpen(false)}
-        onOpenAuth={(mode) => {
-          setAuthMode(mode);
-          setAuthRole("renter");
-          setAuthOpen(true);
-        }}
       />
     </section>
   );

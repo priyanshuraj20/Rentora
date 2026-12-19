@@ -1,20 +1,16 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
-import { Mic } from "lucide-react";
 import useAuth from "../../hooks/authHook";
 import logo from "../../assets/logo.svg";
 import toast from "react-hot-toast";
 
 import NotificationBell from "../common/NotificationBell";
-import VoiceBookingAgentModal from "../common/VoiceBookingAgentModal";
-import VoiceWelcomeWidget from "../common/VoiceWelcomeWidget";
 import ProfileModal from "../../modals/ProfileModal";
 
 const RenterNavbar = () => {
     const navigate = useNavigate();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
-    const [voiceAgentOpen, setVoiceAgentOpen] = useState(false);
     const dropdownRef = useRef(null);
 
     // Fetching user details and logout method from useAuth()
@@ -92,21 +88,6 @@ const RenterNavbar = () => {
 
                 {/* Right: User Section */}
                 <div className="flex items-center gap-3 relative" ref={dropdownRef}>
-                    <button
-                        onClick={() => setVoiceAgentOpen(true)}
-                        title="Autonomous Voice Booking (Sarvam Indic AI)"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-95"
-                    >
-                        <Mic size={13} className="animate-pulse text-emerald-400" />
-                        <span className="hidden sm:inline">Voice Agent</span>
-                        <span className="text-[10px] bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-300 font-bold hidden md:inline">
-                            Renter AI
-                        </span>
-                    </button>
-
-                    {/* Dedicated Renter AI Voice Tour */}
-                    <VoiceWelcomeWidget defaultPersona="renter" hidePersonaSwitch={true} />
-
                     <NotificationBell />
 
                     {/* Profile Button */}
@@ -172,10 +153,6 @@ const RenterNavbar = () => {
             <ProfileModal
                 open={isProfileModalOpen}
                 onClose={() => setIsProfileModalOpen(false)}
-            />
-            <VoiceBookingAgentModal
-                open={voiceAgentOpen}
-                onClose={() => setVoiceAgentOpen(false)}
             />
         </header>
     );

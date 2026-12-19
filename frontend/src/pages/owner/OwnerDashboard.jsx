@@ -2,7 +2,6 @@ import WelcomeSection from "../../components/owner_ui/dashboard/WelcomeSection";
 import StatsCard from "../../components/owner_ui/dashboard/StatsCard";
 import RentalsSection from "../../components/owner_ui/dashboard/RentalSection";
 import QuickActions from "../../components/owner_ui/dashboard/QuickActions";
-import OwnerVoiceGuide from "../../components/owner_ui/OwnerVoiceGuide";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 

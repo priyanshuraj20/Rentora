@@ -1,10 +1,6 @@
 import { Link, NavLink, useLocation, useSearchParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { ShieldCheck, Mic } from "lucide-react";
-import toast from "react-hot-toast";
 import AuthController from "../auth/AuthController";
-import VoiceWelcomeWidget from "../common/VoiceWelcomeWidget";
-import VoiceBookingAgentModal from "../common/VoiceBookingAgentModal";
 import useAuth from "../../hooks/authHook";
 import logo from "../../assets/logo.svg";
 
@@ -13,7 +9,6 @@ const Navbar = () => {
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
   const [searchParams, setSearchParams] = useSearchParams();
-  const [voiceAgentOpen, setVoiceAgentOpen] = useState(false);
   const [homeMode, setHomeMode] = useState(() => {
     return localStorage.getItem("rentora_home_mode") || "owner";
   });
@@ -121,34 +116,6 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-3">
-          {/* Autonomous Voice-to-Booking Agent: Renter-specific feature, shown ONLY when in Renter mode */}
-          {homeMode === "renter" && (
-            <button
-              onClick={() => {
-                if (!user) {
-                  toast("Please sign in as a Renter to use Voice Booking", { icon: "🎙" });
-                  setAuthMode("login");
-                  setAuthOpen(true);
-                } else if (user.role === "owner" || user.roles === "owner") {
-                  toast.error("Voice Booking is built for Renters. Please switch to a Renter account.");
-                } else {
-                  setVoiceAgentOpen(true);
-                }
-              }}
-              title="Autonomous Voice Booking (Renter Feature)"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-95"
-            >
-              <Mic size={13} className="animate-pulse text-emerald-400" />
-              <span className="hidden sm:inline">Voice Agent</span>
-              <span className="text-[10px] bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-300 font-bold hidden md:inline">
-                Renter AI
-              </span>
-            </button>
-          )}
-
-          {/* Multilingual Voice Tour (Sarvam AI) - Follows current active home page mode */}
-          <VoiceWelcomeWidget />
-
           <button
             className="text-sm font-medium text-text-secondary hover:text-text-primary px-3 py-2 rounded-xl transition-all cursor-pointer"
             onClick={() => {
@@ -173,14 +140,6 @@ const Navbar = () => {
           </button>
 
           <AuthController open={authOpen} onClose={handleAuthClose} defaultMode={authMode} initialRole={homeMode} />
-          <VoiceBookingAgentModal
-            open={voiceAgentOpen}
-            onClose={() => setVoiceAgentOpen(false)}
-            onOpenAuth={(mode) => {
-              setAuthMode(mode);
-              setAuthOpen(true);
-            }}
-          />
         </div>
       </div>
     </header>
