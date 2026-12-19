@@ -36,42 +36,37 @@
 
 ```mermaid
 flowchart TD
-    subgraph Client["Frontend (React + Vite + Tailwind CSS)"]
-        WebApp["Owner, Renter & Admin Portals"]
-        ChatUI["Real-Time Chat (Socket.IO Client)"]
+    User["User (Owner / Renter)"] -->|"Browser Actions"| Frontend["React Frontend (Owner & Renter Portals + Socket.IO Chat)"]
+
+    Frontend -->|"HTTPS Request / WSS"| Gateway["Express.js Server (Node.js)"]
+
+    subgraph Middlewares["Security & Auth Middlewares"]
+        M1["1. Helmet + CORS + Rate Limiter"]
+        M2["2. Double-Submit CSRF Guard"]
+        M3["3. JWT Verify + Redis Blacklist + RBAC"]
     end
 
-    subgraph API["API Gateway & Middleware (Node.js + Express.js)"]
-        Express["REST API & Socket.IO Server"]
-        Sec["Helmet + CORS + Rate Limiter + CSRF Guard"]
-        Auth["JWT Verify + Redis Blacklist + RBAC"]
-    end
+    Gateway --> M1 --> M2 --> M3 --> Controllers["Route Controllers & Zod Validation"]
 
-    subgraph Core["Application Services"]
+    subgraph Services["Core Services"]
         AuthSvc["Auth & Google OAuth Service"]
         ExploreSvc["Search & Geolocation Service"]
-        BookingSvc["Booking & Conflict Service"]
+        BookingSvc["Booking & 15s PIN Service"]
         PaymentSvc["Razorpay Payment & Refund Service"]
     end
 
-    subgraph Data["Data Stores & External Services"]
-        MongoDB[("MongoDB (2dsphere Index)")]
-        Redis[("Redis (Cache, Blacklist, Queues)")]
-        Elastic[("Elasticsearch (Fuzzy Search)")]
-        Razorpay["Razorpay Gateway"]
-        Cloudinary["Cloudinary Storage"]
-    end
+    Controllers --> AuthSvc
+    Controllers --> ExploreSvc
+    Controllers --> BookingSvc
+    Controllers --> PaymentSvc
 
-    subgraph Workers["BullMQ Background Workers"]
-        EmailW["Email Worker"]
-        SyncW["Search Sync Worker"]
-        StatusW["Booking Status Worker"]
-        PurgeW["3-Day Media Cleanup Worker"]
+    subgraph Data["Databases & External APIs"]
+        MongoDB[("MongoDB (2dsphere Geo Index)")]
+        Redis[("Redis (Blacklist, Cache, BullMQ)")]
+        Elastic[("Elasticsearch (Regex Fallback)")]
+        Razorpay["Razorpay API"]
+        Cloudinary["Cloudinary"]
     end
-
-    WebApp -->|"HTTPS REST"| Express
-    ChatUI <-->|"WSS WebSockets"| Express
-    Express --> Sec --> Auth --> Core
 
     AuthSvc --> MongoDB
     AuthSvc --> Redis
@@ -81,8 +76,8 @@ flowchart TD
     PaymentSvc --> Razorpay
     PaymentSvc --> MongoDB
 
-    Core -->|"Enqueue Jobs"| Redis
-    Redis --> Workers
+    Services -->|"Enqueue Background Jobs"| Redis
+    Redis --> Workers["BullMQ Workers (Email, Search Sync, Booking Status, 3-Day Media Cleanup)"]
     Workers --> MongoDB
     Workers --> Elastic
     Workers --> Cloudinary
