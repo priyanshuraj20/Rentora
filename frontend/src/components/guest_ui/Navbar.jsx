@@ -105,13 +105,6 @@ const Navbar = () => {
                 </span>
               </NavLink>
             )}
-
-            <NavLink to="/features" className={({ isActive }) => navItemClass(isActive, homeMode)}>
-              <span>Features</span>
-              <span className="text-[10px] bg-gradient-to-r from-primary to-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded-full uppercase tracking-wider shadow-sm ml-0.5">
-                All-in-One
-              </span>
-            </NavLink>
           </nav>
         </div>
 

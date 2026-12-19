@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import {
-  Sparkles,
-  ArrowRight,
-  Mic,
+  MapPin,
   KeyRound,
   CreditCard,
   CheckCircle2,
@@ -77,59 +75,49 @@ const GuestHome = () => {
           {/* Section Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-text-primary tracking-tight leading-tight">
-              Speak to Rent in Seconds. <br />
+              Discover Gear Nearby. <br />
               <span className="bg-gradient-to-r from-primary via-amber-400 to-emerald-400 bg-clip-text text-transparent">
-                Guaranteed by 100% Escrow Protection.
+                Protected by 100% Escrow Safety.
               </span>
             </h2>
             <p className="text-xs sm:text-sm text-text-secondary leading-relaxed max-w-xl mx-auto">
-              No forms. No typing. Speak naturally in Hinglish, Hindi, or English. Our AI matches neighborhood inventory, verifies calendar availability, and generates your instant booking card.
+              Search verified equipment near your neighborhood, verify handovers in person with a 15-second rotating PIN, and settle deposits cleanly via Razorpay.
             </p>
           </div>
 
           {/* 3 Interactive Showcase Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
-            {/* Card 1: Autonomous Indic Voice Booking */}
+            {/* Card 1: Hyper-Local Geo & Elasticsearch Discovery */}
             <div className="relative rounded-3xl bg-surface/90 border border-primary/35 p-6 sm:p-7 shadow-xl flex flex-col justify-between h-full overflow-hidden group hover:border-primary/60 transition-all space-y-5">
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
               
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="h-12 w-12 rounded-2xl bg-primary/15 border border-primary/25 text-primary flex items-center justify-center shadow-sm">
-                    <Mic size={24} className="animate-pulse" />
+                    <MapPin size={24} />
                   </div>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider bg-primary/20 text-primary px-2.5 py-1 rounded-full border border-primary/30">
-                    Sarvam AI Voice
+                    Geo Discovery
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
                   <h3 className="text-lg font-bold text-text-primary">
-                    Speak Naturally to Rent Anything
+                    Find Equipment Near You
                   </h3>
                   <p className="text-xs text-text-secondary leading-relaxed">
-                    Powered by Sarvam AI Saaras STT & Bulbul TTS in 11 Indian languages. Instant gear match without typing.
+                    Powered by Elasticsearch fuzzy search and MongoDB 2dsphere spatial queries across 5–100 km radius filters.
                   </p>
                 </div>
 
-                {/* Simulated Voice Waveform & Prompt */}
-                <div className="p-3.5 rounded-2xl bg-app border border-divider space-y-2.5">
+                <div className="p-3.5 rounded-2xl bg-app border border-divider space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-text-muted">
-                    <span>Try Saying:</span>
-                    <span className="text-primary font-bold">11 Indic Languages</span>
+                    <span>Search Engine:</span>
+                    <span className="text-primary font-bold">5–100 km Radius</span>
                   </div>
-                  <div className="text-xs text-text-primary italic font-medium bg-surface/80 p-2.5 rounded-xl border border-divider/60">
-                    "Bhai Sony camera chahiye weekend ke liye Indiranagar mein"
-                  </div>
-                  <div className="flex items-center gap-1 justify-center pt-1 h-5">
-                    {[12, 24, 16, 28, 14, 22, 32, 18, 26, 12, 20].map((h, i) => (
-                      <span
-                        key={i}
-                        className="w-1 bg-primary/70 rounded-full animate-pulse"
-                        style={{ height: `${h}px`, animationDelay: `${i * 100}ms` }}
-                      />
-                    ))}
+                  <div className="text-xs text-text-primary font-medium bg-surface/80 p-2.5 rounded-xl border border-divider/60">
+                    Sony A7 IV • 2.4 km away • Indiranagar
                   </div>
                 </div>
               </div>
@@ -137,10 +125,10 @@ const GuestHome = () => {
               {/* Aligned Status Footer */}
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-primary/10 border border-primary/25 text-[11px] font-semibold text-primary">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span>Real-time Indic Voice Pipeline</span>
+                  <span className="w-2 h-2 rounded-full bg-primary" />
+                  <span>Elasticsearch + MongoDB Geo</span>
                 </span>
-                <span className="text-[10px] uppercase font-bold text-text-muted bg-app px-2 py-0.5 rounded">Active</span>
+                <span className="text-[10px] uppercase font-bold text-text-muted bg-app px-2 py-0.5 rounded">Live</span>
               </div>
             </div>
 
@@ -253,34 +241,6 @@ const GuestHome = () => {
             </div>
 
           </div>
-
-          {/* Bottom Features Banner: Link to Complete Features Hub */}
-          <div className="rounded-2xl bg-surface border border-divider p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
-            <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-                <Sparkles size={20} />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-text-primary">
-                  Want to explore all 24+ platform features?
-                </h4>
-                <p className="text-xs text-text-secondary">
-                  Detailed architectural breakdown of Renter tools, Owner monetization, and AI security.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto">
-              <Link
-                to="/features"
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-text-primary text-xs font-bold transition-all shadow-sm active:scale-95 flex items-center justify-center gap-1.5"
-              >
-                <span>View Features Hub</span>
-                <ArrowRight size={13} />
-              </Link>
-            </div>
-          </div>
-
         </section>
         </div>
 

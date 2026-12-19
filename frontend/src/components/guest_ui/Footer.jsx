@@ -46,7 +46,6 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-text-secondary">
               <li><a className="hover:text-primary transition-colors" href="/explore">Discover Items</a></li>
               <li><a className="hover:text-primary transition-colors" href="/#how-it-works">How It Works</a></li>
-              <li><a className="hover:text-primary transition-colors" href="/features">Features Overview</a></li>
               <li><a className="hover:text-primary transition-colors" href="/role-redirect">Start Earning</a></li>
             </ul>
           </div>

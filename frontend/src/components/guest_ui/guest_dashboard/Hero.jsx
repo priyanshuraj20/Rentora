@@ -298,7 +298,7 @@ const Hero = ({ activeTab: externalTab = null, onTabChange = null }) => {
                     </div>
                     <div className="flex items-start gap-3 text-sm text-text-secondary">
                       <CheckCircle2 className="size-5 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Speak naturally in Hindi, Hinglish, or English to find and book gear instantly.</span>
+                      <span>Search verified cameras, drones, tools, or bikes near you with GPS radius filters.</span>
                     </div>
                   </div>
                 </>
