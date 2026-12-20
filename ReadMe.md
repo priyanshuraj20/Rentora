@@ -36,51 +36,12 @@
 
 ```mermaid
 flowchart TD
-    User["User (Owner / Renter)"] -->|"Browser Actions"| Frontend["React Frontend (Owner & Renter Portals + Socket.IO Chat)"]
-
-    Frontend -->|"HTTPS Request / WSS"| Gateway["Express.js Server (Node.js)"]
-
-    subgraph Middlewares["Security & Auth Middlewares"]
-        M1["1. Helmet + CORS + Rate Limiter"]
-        M2["2. Double-Submit CSRF Guard"]
-        M3["3. JWT Verify + Redis Blacklist + RBAC"]
-    end
-
-    Gateway --> M1 --> M2 --> M3 --> Controllers["Route Controllers & Zod Validation"]
-
-    subgraph Services["Core Services"]
-        AuthSvc["Auth & Google OAuth Service"]
-        ExploreSvc["Search & Geolocation Service"]
-        BookingSvc["Booking & 15s PIN Service"]
-        PaymentSvc["Razorpay Payment & Refund Service"]
-    end
-
-    Controllers --> AuthSvc
-    Controllers --> ExploreSvc
-    Controllers --> BookingSvc
-    Controllers --> PaymentSvc
-
-    subgraph Data["Databases & External APIs"]
-        MongoDB[("MongoDB (2dsphere Geo Index)")]
-        Redis[("Redis (Blacklist, Cache, BullMQ)")]
-        Elastic[("Elasticsearch (Regex Fallback)")]
-        Razorpay["Razorpay API"]
-        Cloudinary["Cloudinary"]
-    end
-
-    AuthSvc --> MongoDB
-    AuthSvc --> Redis
-    ExploreSvc --> Elastic
-    ExploreSvc --> MongoDB
-    BookingSvc --> MongoDB
-    PaymentSvc --> Razorpay
-    PaymentSvc --> MongoDB
-
-    Services -->|"Enqueue Background Jobs"| Redis
-    Redis --> Workers["BullMQ Workers (Email, Search Sync, Booking Status, 3-Day Media Cleanup)"]
-    Workers --> MongoDB
-    Workers --> Elastic
-    Workers --> Cloudinary
+    Client["1. Client Layer: React Frontend (Owner & Renter) + Socket.IO"] -->|"HTTPS / WSS"| Middleware["2. Middleware Layer: Helmet, CORS, Rate Limit, CSRF, JWT + Redis Blacklist"]
+    Middleware --> Controller["3. Controller Layer: Routes + Zod Validation"]
+    Controller --> Service["4. Service Layer: Auth/OAuth, Explore, Booking, Payment Logic"]
+    Service --> Data["5. Data & External Layer: MongoDB, Redis, Elasticsearch, Razorpay, Cloudinary"]
+    Service -->|"Async Jobs"| Queue["Background Workers: BullMQ (Email, Search Sync, Booking Status, 3-Day Media Cleanup)"]
+    Queue --> Data
 ```
 
 ---
